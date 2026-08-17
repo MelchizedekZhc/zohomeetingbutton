@@ -24,6 +24,7 @@ var TARGET_FIELDS = {
 var contactId = null;
 var addresses = [];
 var selectedIndex = null;
+var contactRecord = null;
 
 function setStatus(text) {
   document.getElementById("status").textContent = text;
@@ -85,9 +86,18 @@ function fetchContactAddresses() {
         return;
       }
       var record = response.data[0];
+
+      contactRecord = record;
+
       console.log("Full contact record from CRM:", record);
+      console.log("Contact First Name:", record.First_Name);
+      console.log("Contact Last Name:", record.Last_Name);
+      console.log("Contact Email:", record.Email);
+      console.log("Contact Phone:", record.Phone);
       console.log("Value of record['" + SUBFORM_API_NAME + "']:", record[SUBFORM_API_NAME]);
+
       addresses = record[SUBFORM_API_NAME] || [];
+
       renderAddresses();
     })
     .catch(function (err) {
@@ -133,12 +143,22 @@ function updateContactWithSelectedAddress() {
       // Build Zoho Bookings URL
       // ==========================================
 
+      var firstName = contactRecord.First_Name || "";
+      var lastName = contactRecord.Last_Name || "";
+      var email = contactRecord.Email || "";
+      var phone = contactRecord.Phone || "";
+
+      var fullName = (firstName + " " + lastName).trim();
+
       var bookingsBase =
-        "https://melchizedekzhc.zohobookings.com.au/samartha/#/samartha";
+          "https://melchizedekzhc.zohobookings.com.au/samartha/#/samartha";
 
       var bookingsUrl =
         bookingsBase +
-        "?Street=" + encodeURIComponent(street) +
+        "?Name=" + encodeURIComponent(fullName) +
+        "&Email=" + encodeURIComponent(email) +
+        "&Contact%20Number=" + encodeURIComponent(phone) +
+        "&Street=" + encodeURIComponent(street) +
         "&City=" + encodeURIComponent(city) +
         "&State=" + encodeURIComponent(state) +
         "&Zip=" + encodeURIComponent(postal) +
