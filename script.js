@@ -154,15 +154,17 @@ function updateContactWithSelectedAddress() {
           "https://melchizedekzhc.zohobookings.com.au/samartha/#/samartha";
 
       var bookingsUrl =
-        bookingsBase +
+        "https://melchizedekzhc.zohobookings.com.au/samartha/#/samartha" +
         "?Name=" + encodeURIComponent(fullName) +
         "&Email=" + encodeURIComponent(email) +
         "&Contact%20Number=" + encodeURIComponent(phone) +
-        "&Street%20Address=" + encodeURIComponent(street) +
-        "&City%2FDistrict=" + encodeURIComponent(city) +
-        "&State%2FProvince=" + encodeURIComponent(state) +
-        "&Postal%20Code=" + encodeURIComponent(postal) +
-        "&Country=" + encodeURIComponent(country);
+        "&Address=" + encodeURIComponent(
+            street + ", " +
+            city + ", " +
+            state + " " +
+            postal + ", " +
+            country
+        );
 
       console.log("Bookings URL:", bookingsUrl);
 
