@@ -1,6 +1,6 @@
 // ===== Configuration =====
 // Subform field API name that holds the address list on Contact
-var SUBFORM_API_NAME = "Address";
+var SUBFORM_API_NAME = "Meeting_Address";
 
 // Field-name mapping: subform field -> where its value comes from.
 // NOTE: adjust this mapping if your actual field API names differ.
