@@ -153,19 +153,24 @@ function updateContactWithSelectedAddress() {
       var bookingsBase =
           "https://melchizedekzhc.zohobookings.com.au/samartha/#/samartha";
 
+      var meetingAddress = [
+        street,
+        city,
+        state,
+        postal,
+        country
+      ].filter(function (v) {
+        return v && String(v).trim().length > 0;
+      }).join(", ");
+
       var bookingsUrl =
         "https://melchizedekzhc.zohobookings.com.au/samartha/#/samartha" +
         "?Name=" + encodeURIComponent(fullName) +
         "&Email=" + encodeURIComponent(email) +
         "&Contact%20Number=" + encodeURIComponent(phone) +
-        "&Address=" + encodeURIComponent(
-            street + ", " +
-            city + ", " +
-            state + " " +
-            postal + ", " +
-            country
-        );
+        "&Meeting%20Address=" + encodeURIComponent(meetingAddress);
 
+      console.log("Meeting Address:", meetingAddress);
       console.log("Bookings URL:", bookingsUrl);
 
       // Open Zoho Bookings
