@@ -76,6 +76,8 @@ function renderAddresses() {
 }
 
 function fetchContactAddresses() {
+  console.log("contactId used by widget:", contactId);   // 加这一行
+
   ZOHO.CRM.API.getRecord({ Entity: "Contacts", RecordID: contactId })
     .then(function (response) {
       if (!response || !response.data || !response.data.length) {
