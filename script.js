@@ -100,14 +100,22 @@ function updateContactWithSelectedAddress() {
   if (selectedIndex === null) return;
 
   var addr = addresses[selectedIndex];
+
+  var street = addr[FIELD_MAP.street] || "";
+  var city = addr[FIELD_MAP.city] || "";
+  var state = addr[FIELD_MAP.state] || "";
+  var postal = addr[FIELD_MAP.postal] || "";
+  var country = addr[FIELD_MAP.country] || "";
+
   var updatePayload = {
     id: contactId
   };
-  updatePayload[TARGET_FIELDS.street] = addr[FIELD_MAP.street] || "";
-  updatePayload[TARGET_FIELDS.city] = addr[FIELD_MAP.city] || "";
-  updatePayload[TARGET_FIELDS.state] = addr[FIELD_MAP.state] || "";
-  updatePayload[TARGET_FIELDS.postal] = addr[FIELD_MAP.postal] || "";
-  updatePayload[TARGET_FIELDS.country] = addr[FIELD_MAP.country] || "";
+
+  updatePayload[TARGET_FIELDS.street] = street;
+  updatePayload[TARGET_FIELDS.city] = city;
+  updatePayload[TARGET_FIELDS.state] = state;
+  updatePayload[TARGET_FIELDS.postal] = postal;
+  updatePayload[TARGET_FIELDS.country] = country;
 
   document.getElementById("select-btn").disabled = true;
   document.getElementById("select-btn").textContent = "Saving...";
@@ -117,12 +125,45 @@ function updateContactWithSelectedAddress() {
     APIData: updatePayload,
     Trigger: ["workflow"]
   })
-    .then(function () {
-      ZOHO.CRM.UI.Popup.closeReload();
+    .then(function (response) {
+
+      console.log("Contact updated successfully:", response);
+
+      // ==========================================
+      // Build Zoho Bookings URL
+      // ==========================================
+
+      var bookingsBase =
+        "https://melchizedekzhc.zohobookings.com.au/samartha/#/samartha";
+
+      var bookingsUrl =
+        bookingsBase +
+        "?Street=" + encodeURIComponent(street) +
+        "&City=" + encodeURIComponent(city) +
+        "&State=" + encodeURIComponent(state) +
+        "&Zip=" + encodeURIComponent(postal) +
+        "&Country=" + encodeURIComponent(country);
+
+      console.log("Bookings URL:", bookingsUrl);
+
+      // Open Zoho Bookings
+      window.open(bookingsUrl, "_blank");
+
+      // Close CRM popup after opening Bookings
+      setTimeout(function () {
+        ZOHO.CRM.UI.Popup.closeReload();
+      }, 500);
+
     })
     .catch(function (err) {
-      console.error(err);
-      alert("Failed to update the contact with the selected address.");
+
+      console.error("Failed to update contact:", err);
+
+      alert(
+        "Failed to update the contact with the selected address. " +
+        "Please check the browser console for details."
+      );
+
       document.getElementById("select-btn").disabled = false;
       document.getElementById("select-btn").textContent = "Select";
     });
