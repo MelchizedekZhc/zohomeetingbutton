@@ -158,10 +158,10 @@ function updateContactWithSelectedAddress() {
         "?Name=" + encodeURIComponent(fullName) +
         "&Email=" + encodeURIComponent(email) +
         "&Contact%20Number=" + encodeURIComponent(phone) +
-        "&Street=" + encodeURIComponent(street) +
-        "&City=" + encodeURIComponent(city) +
-        "&State=" + encodeURIComponent(state) +
-        "&Zip=" + encodeURIComponent(postal) +
+        "&Street%20Address=" + encodeURIComponent(street) +
+        "&City%2FDistrict=" + encodeURIComponent(city) +
+        "&State%2FProvince=" + encodeURIComponent(state) +
+        "&Postal%20Code=" + encodeURIComponent(postal) +
         "&Country=" + encodeURIComponent(country);
 
       console.log("Bookings URL:", bookingsUrl);
