@@ -6,8 +6,8 @@ var SUBFORM_API_NAME = "Meeting_Address";
 // NOTE: adjust this mapping if your actual field API names differ.
 var FIELD_MAP = {
   street: "Street_Address",
-  city: "State_City",
-  state: "Country_Region",
+  city: "City_District",
+  state: "State_Province",
   postal: "Postal_Code",
   country: "Country"
 };
