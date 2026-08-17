@@ -3,7 +3,7 @@
 var SUBFORM_API_NAME = "Meeting_Address";
 
 // Field-name mapping: subform field -> where its value comes from.
-// NOTE: adjust this mapping if your actual field API names differ.
+// Confirmed against the real Meeting_Address subform fields in Setup > Fields.
 var FIELD_MAP = {
   street: "Street_Address",
   city: "City_District",
@@ -76,7 +76,7 @@ function renderAddresses() {
 }
 
 function fetchContactAddresses() {
-  console.log("contactId used by widget:", contactId);   // 加这一行
+  console.log("contactId used by widget:", contactId);
 
   ZOHO.CRM.API.getRecord({ Entity: "Contacts", RecordID: contactId })
     .then(function (response) {
@@ -134,7 +134,8 @@ document.getElementById("cancel-btn").addEventListener("click", function () {
 });
 
 ZOHO.embeddedApp.on("PageLoad", function (data) {
-  contactId = data && data.EntityId;
+  var rawId = data && data.EntityId;
+  contactId = Array.isArray(rawId) ? rawId[0] : rawId;
   if (!contactId) {
     setStatus("No contact context found. Open this widget from a Contact record.");
     return;
